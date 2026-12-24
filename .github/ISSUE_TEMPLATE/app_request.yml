@@ -1,0 +1,50 @@
+name: 新 App 适配请求
+description: 请求为新的 App 增加零 JavaScript 默认拒收的隐私规则或声明式轻量插件
+title: "[App 请求] "
+labels:
+  - app-request
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **隐私警告：严禁上传或粘贴原始 HAR、MITM 私钥、Cookie、Token、Authorization、账号或设备 ID 原值。**
+        > 仅描述 App、使用场景与可公开复现的现象；维护者会在本地私有环境完成脱敏审计。
+  - type: input
+    id: app_name_version
+    attributes:
+      label: App 名称与版本
+      placeholder: 例如：知乎 iOS 10.x
+    validations:
+      required: true
+  - type: input
+    id: platform_source
+    attributes:
+      label: 平台与下载来源
+      placeholder: iOS / Android / 官网或应用商店链接
+    validations:
+      required: true
+  - type: textarea
+    id: requested_behavior
+    attributes:
+      label: 希望覆盖的隐私问题
+      description: 哪些页面/操作出现可观察的追踪、统计或广告上报；不要粘贴原始抓包或敏感值。
+      placeholder: 场景、复现步骤、期望减少哪些上报或重试。
+    validations:
+      required: true
+  - type: dropdown
+    id: data_available
+    attributes:
+      label: 是否可提供本地脱敏后的证据摘要
+      options:
+        - 可以，由维护者本地运行 ingest 生成摘要
+        - 只能提供现象描述
+        - 暂不确定
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy_ack
+    attributes:
+      label: 隐私确认
+      options:
+        - label: 我已知晓并保证不在 Issue 中上传 HAR、Cookie、Token 或任何原始敏感数据
+          required: true

@@ -1,0 +1,45 @@
+name: 误杀反馈
+description: 报告隐私规则或单 App 深度插件可能造成的误伤，便于精准复现、禁用与回滚
+title: "[误杀] "
+labels:
+  - false-positive
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **隐私警告：严禁粘贴 HAR、Cookie、Token、Authorization、账号标识或设备 ID 原值。**
+        > 只提供必要事实；任何日志、截图请先脱敏。规则/重写前的 `# id:` 注释可用于精准定位。
+  - type: input
+    id: app_version
+    attributes:
+      label: App 名称与版本
+      placeholder: 例如：百度贴吧 iOS 23.x.x
+    validations:
+      required: true
+  - type: dropdown
+    id: client
+    attributes:
+      label: 客户端类型
+      options:
+        - Loon
+        - Surge
+        - Mihomo
+        - AdGuard Home
+    validations:
+      required: true
+  - type: input
+    id: hit
+    attributes:
+      label: 命中的域名或规则 `# id:`
+      description: 填写 App 内命中的域名/路径，以及插件 `# id:` 注释中的规则 id（若可见）。
+      placeholder: "域名/路径 + # id: ..."
+    validations:
+      required: true
+  - type: textarea
+    id: symptom_time_repro
+    attributes:
+      label: 异常现象、发生时间与复现步骤
+      description: 说明界面异常、请求失败、通知延迟、耗电或重试等现象，发生时间（含时区）及可重复步骤。
+      placeholder: 发生时间；看到了什么；如何复现；关闭/切换规则后是否恢复。
+    validations:
+      required: true

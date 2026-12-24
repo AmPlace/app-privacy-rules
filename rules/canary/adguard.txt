@@ -1,0 +1,2 @@
+||gsp0.baidu.com^
+||h2tcbox.baidu.com^

@@ -1,0 +1,8 @@
+#!name=百度贴吧 iOS · baidu_tieba · stable
+#!desc=Self-contained privacy bundle: domain rules and declarative local responses only
+#!date=2026-12-24
+#!tag=Privacy
+
+[Rule]
+# id: tieba-gsp0-track-stable
+DOMAIN,gsp0.baidu.com,REJECT-DROP

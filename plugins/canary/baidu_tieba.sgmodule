@@ -1,0 +1,17 @@
+#!name=百度贴吧 iOS · baidu_tieba · canary
+#!desc=Self-contained privacy bundle: domain rules and declarative local responses only
+#!date=2026-12-24
+#!tag=Privacy
+
+[Rule]
+# id: tieba-gsp0-track-stable
+DOMAIN,gsp0.baidu.com,REJECT-DROP
+# id: tieba-h2tcbox-events-canary
+DOMAIN,h2tcbox.baidu.com,REJECT
+
+[Map Local]
+# id: tieba-firstparty-newlog-canary
+^https?://tiebac\.baidu\.com/c/s/newlog(\?|$) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+
+[MITM]
+hostname = %APPEND% tiebac.baidu.com
