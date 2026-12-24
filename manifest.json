@@ -36,7 +36,7 @@
           "app_id": "baidu_tieba",
           "channel": "canary",
           "evidence": [
-            "1011_1798116438314.har：10 次 POST /c/s/newlog 均 DIRECT/200；外层含认证/设备字段，stat 解出 477 条行为记录。"
+            "脱敏 bundle：10 次 POST /c/s/newlog 均 DIRECT/200；外层含认证/设备字段，stat 解出 477 条行为记录。"
           ],
           "host": "tiebac.baidu.com",
           "id": "tieba-firstparty-newlog-canary",
@@ -53,7 +53,7 @@
           "app_id": "baidu_tieba",
           "channel": "stable",
           "evidence": [
-            "1011_1798116438314.har：84 次 GET 全为 200；/tb/img/track.gif 为高频遥测像素。"
+            "脱敏 bundle：84 次 GET 全为 200；/tb/img/track.gif 为高频遥测像素。"
           ],
           "host": "gsp0.baidu.com",
           "id": "tieba-gsp0-track-stable",
@@ -64,7 +64,7 @@
           "app_id": "baidu_tieba",
           "channel": "canary",
           "evidence": [
-            "1011_1798116438314.har：49 次 POST /ztbox 全部 200；12 次解出行为字段，37 次正文不透明。"
+            "脱敏 bundle：49 次 POST /ztbox 全部 200；12 次解出行为字段，37 次正文不透明。"
           ],
           "host": "h2tcbox.baidu.com",
           "id": "tieba-h2tcbox-events-canary",
@@ -165,7 +165,7 @@
       "app_id": "baidu_tieba",
       "channel": "canary",
       "evidence": [
-        "1011_1798116438314.har：10 次 POST /c/s/newlog 均 DIRECT/200；外层含认证/设备字段，stat 解出 477 条行为记录。"
+        "脱敏 bundle：10 次 POST /c/s/newlog 均 DIRECT/200；外层含认证/设备字段，stat 解出 477 条行为记录。"
       ],
       "host": "tiebac.baidu.com",
       "id": "tieba-firstparty-newlog-canary",
@@ -182,7 +182,7 @@
       "app_id": "baidu_tieba",
       "channel": "stable",
       "evidence": [
-        "1011_1798116438314.har：84 次 GET 全为 200；/tb/img/track.gif 为高频遥测像素。"
+        "脱敏 bundle：84 次 GET 全为 200；/tb/img/track.gif 为高频遥测像素。"
       ],
       "host": "gsp0.baidu.com",
       "id": "tieba-gsp0-track-stable",
@@ -193,7 +193,7 @@
       "app_id": "baidu_tieba",
       "channel": "canary",
       "evidence": [
-        "1011_1798116438314.har：49 次 POST /ztbox 全部 200；12 次解出行为字段，37 次正文不透明。"
+        "脱敏 bundle：49 次 POST /ztbox 全部 200；12 次解出行为字段，37 次正文不透明。"
       ],
       "host": "h2tcbox.baidu.com",
       "id": "tieba-h2tcbox-events-canary",
