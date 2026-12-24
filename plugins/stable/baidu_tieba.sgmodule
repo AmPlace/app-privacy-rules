@@ -1,5 +1,5 @@
 #!name=百度贴吧 iOS · baidu_tieba · stable
-#!desc=Self-contained privacy bundle: domain rules and declarative local responses only
+#!desc=Self-contained privacy bundle: rules, declarative local responses and audited white-box scripts when configured
 #!date=2026-12-24
 #!tag=Privacy
 

@@ -29,6 +29,7 @@
           }
         }
       },
+      "mode": "Declarative Only",
       "rewrites": [
         {
           "action": "reject-dict",
@@ -69,7 +70,8 @@
           "id": "tieba-h2tcbox-events-canary",
           "tier": "T1"
         }
-      ]
+      ],
+      "scripts": []
     }
   ],
   "channels": {
@@ -109,7 +111,8 @@
           "rules": 2,
           "url": "https://raw.githubusercontent.com/AmPlace/app-privacy-rules/main/rules/canary/surge.list"
         }
-      }
+      },
+      "scripts": []
     },
     "stable": {
       "plugins": [
@@ -147,7 +150,8 @@
           "rules": 1,
           "url": "https://raw.githubusercontent.com/AmPlace/app-privacy-rules/main/rules/stable/surge.list"
         }
-      }
+      },
+      "scripts": []
     }
   },
   "covered_apps": [
@@ -196,7 +200,8 @@
       "tier": "T1"
     }
   ],
+  "scripts": [],
   "shared_sources": [],
   "updated_at": "2026-12-24T00:00:00Z",
-  "workbench_version": "1.3.0"
+  "workbench_version": "2.0.0"
 }
