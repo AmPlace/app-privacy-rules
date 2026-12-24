@@ -33,7 +33,7 @@
           }
         }
       },
-      "mode": "Declarative Only",
+      "mode": "Audited White-box JS",
       "rewrites": [
         {
           "action": "reject-dict",
@@ -75,7 +75,68 @@
           "tier": "T1"
         }
       ],
-      "scripts": []
+      "scripts": [
+        {
+          "app_id": "baidu_tieba",
+          "audit": "Static audit passed: fixed local 200 response only; no request access/rewrite; defensive try/catch fail-open; no network, credentials, persistence or dynamic execution; lines <= 500 chars.",
+          "binary_body": false,
+          "bytes": 409,
+          "channel": "canary",
+          "evidence": [
+            "脱敏 bundle：POST /c/s/adLog 12 次均 DIRECT/200；响应为含 errno/errmsg/server_time/time/logid/error_code 的 JSON。"
+          ],
+          "id": "tieba-adlog-mock-canary",
+          "kind": "mock_response",
+          "max_line_length": 71,
+          "mitm_host": "tiebac.baidu.com",
+          "path": "scripts/baidu_tieba/adlog_mock.js",
+          "regex": "^https?://tiebac\\.baidu\\.com/c/s/adLog(\\?|$)",
+          "script_file": "scripts/baidu_tieba/adlog_mock.js",
+          "sha256": "331658084a8244dfeee412ced18727ba0a8cc86b2efe18d03f055b56ce164bde",
+          "tier": "T1",
+          "verified": false
+        },
+        {
+          "app_id": "baidu_tieba",
+          "audit": "Static audit passed: fixed local 200 response only; no request access/rewrite; defensive try/catch fail-open; no network, credentials, persistence or dynamic execution; lines <= 500 chars.",
+          "binary_body": false,
+          "bytes": 388,
+          "channel": "canary",
+          "evidence": [
+            "脱敏 bundle：POST /c/s/pv DIRECT/200；响应 JSON 含 use_duration/server_time/time/logid/error_code。"
+          ],
+          "id": "tieba-pv-mock-canary",
+          "kind": "mock_response",
+          "max_line_length": 71,
+          "mitm_host": "tiebac.baidu.com",
+          "path": "scripts/baidu_tieba/pv_mock.js",
+          "regex": "^https?://tiebac\\.baidu\\.com/c/s/pv(\\?|$)",
+          "script_file": "scripts/baidu_tieba/pv_mock.js",
+          "sha256": "f8d9c50d2f349969163180e449773bf6e934606262baeacce6130e940df49cc0",
+          "tier": "T1",
+          "verified": false
+        },
+        {
+          "app_id": "baidu_tieba",
+          "audit": "Static audit passed: fixed local 200 response only; no request access/rewrite; defensive try/catch fail-open; no network, credentials, persistence or dynamic execution; lines <= 500 chars.",
+          "binary_body": false,
+          "bytes": 359,
+          "channel": "canary",
+          "evidence": [
+            "脱敏 bundle：POST /c/c/forum/statClientStartTimes DIRECT/200；响应 JSON 含 server_time/time/logid/error_code。"
+          ],
+          "id": "tieba-stat-start-mock-canary",
+          "kind": "mock_response",
+          "max_line_length": 71,
+          "mitm_host": "tiebac.baidu.com",
+          "path": "scripts/baidu_tieba/stat_start_mock.js",
+          "regex": "^https?://tiebac\\.baidu\\.com/c/c/forum/statClientStartTimes(\\?|$)",
+          "script_file": "scripts/baidu_tieba/stat_start_mock.js",
+          "sha256": "d525b36c2488a3f3290b4405d79596b74e3a1a9ced45f864c18e0267264ec7eb",
+          "tier": "T1",
+          "verified": false
+        }
+      ]
     }
   ],
   "channels": {
@@ -116,7 +177,35 @@
           "url": "https://raw.githubusercontent.com/AmPlace/app-privacy-rules/main/rules/canary/surge.list"
         }
       },
-      "scripts": []
+      "scripts": [
+        {
+          "app_id": "baidu_tieba",
+          "audit": "Static audit passed: fixed local 200 response only; no request access/rewrite; defensive try/catch fail-open; no network, credentials, persistence or dynamic execution; lines <= 500 chars.",
+          "id": "tieba-adlog-mock-canary",
+          "kind": "mock_response",
+          "path": "scripts/baidu_tieba/adlog_mock.js",
+          "sha256": "331658084a8244dfeee412ced18727ba0a8cc86b2efe18d03f055b56ce164bde",
+          "url": "https://raw.githubusercontent.com/AmPlace/app-privacy-rules/main/scripts/baidu_tieba/adlog_mock.js"
+        },
+        {
+          "app_id": "baidu_tieba",
+          "audit": "Static audit passed: fixed local 200 response only; no request access/rewrite; defensive try/catch fail-open; no network, credentials, persistence or dynamic execution; lines <= 500 chars.",
+          "id": "tieba-pv-mock-canary",
+          "kind": "mock_response",
+          "path": "scripts/baidu_tieba/pv_mock.js",
+          "sha256": "f8d9c50d2f349969163180e449773bf6e934606262baeacce6130e940df49cc0",
+          "url": "https://raw.githubusercontent.com/AmPlace/app-privacy-rules/main/scripts/baidu_tieba/pv_mock.js"
+        },
+        {
+          "app_id": "baidu_tieba",
+          "audit": "Static audit passed: fixed local 200 response only; no request access/rewrite; defensive try/catch fail-open; no network, credentials, persistence or dynamic execution; lines <= 500 chars.",
+          "id": "tieba-stat-start-mock-canary",
+          "kind": "mock_response",
+          "path": "scripts/baidu_tieba/stat_start_mock.js",
+          "sha256": "d525b36c2488a3f3290b4405d79596b74e3a1a9ced45f864c18e0267264ec7eb",
+          "url": "https://raw.githubusercontent.com/AmPlace/app-privacy-rules/main/scripts/baidu_tieba/stat_start_mock.js"
+        }
+      ]
     },
     "stable": {
       "plugins": [
@@ -204,8 +293,69 @@
       "tier": "T1"
     }
   ],
-  "scripts": [],
+  "scripts": [
+    {
+      "app_id": "baidu_tieba",
+      "audit": "Static audit passed: fixed local 200 response only; no request access/rewrite; defensive try/catch fail-open; no network, credentials, persistence or dynamic execution; lines <= 500 chars.",
+      "binary_body": false,
+      "bytes": 409,
+      "channel": "canary",
+      "evidence": [
+        "脱敏 bundle：POST /c/s/adLog 12 次均 DIRECT/200；响应为含 errno/errmsg/server_time/time/logid/error_code 的 JSON。"
+      ],
+      "id": "tieba-adlog-mock-canary",
+      "kind": "mock_response",
+      "max_line_length": 71,
+      "mitm_host": "tiebac.baidu.com",
+      "path": "scripts/baidu_tieba/adlog_mock.js",
+      "regex": "^https?://tiebac\\.baidu\\.com/c/s/adLog(\\?|$)",
+      "script_file": "scripts/baidu_tieba/adlog_mock.js",
+      "sha256": "331658084a8244dfeee412ced18727ba0a8cc86b2efe18d03f055b56ce164bde",
+      "tier": "T1",
+      "verified": false
+    },
+    {
+      "app_id": "baidu_tieba",
+      "audit": "Static audit passed: fixed local 200 response only; no request access/rewrite; defensive try/catch fail-open; no network, credentials, persistence or dynamic execution; lines <= 500 chars.",
+      "binary_body": false,
+      "bytes": 388,
+      "channel": "canary",
+      "evidence": [
+        "脱敏 bundle：POST /c/s/pv DIRECT/200；响应 JSON 含 use_duration/server_time/time/logid/error_code。"
+      ],
+      "id": "tieba-pv-mock-canary",
+      "kind": "mock_response",
+      "max_line_length": 71,
+      "mitm_host": "tiebac.baidu.com",
+      "path": "scripts/baidu_tieba/pv_mock.js",
+      "regex": "^https?://tiebac\\.baidu\\.com/c/s/pv(\\?|$)",
+      "script_file": "scripts/baidu_tieba/pv_mock.js",
+      "sha256": "f8d9c50d2f349969163180e449773bf6e934606262baeacce6130e940df49cc0",
+      "tier": "T1",
+      "verified": false
+    },
+    {
+      "app_id": "baidu_tieba",
+      "audit": "Static audit passed: fixed local 200 response only; no request access/rewrite; defensive try/catch fail-open; no network, credentials, persistence or dynamic execution; lines <= 500 chars.",
+      "binary_body": false,
+      "bytes": 359,
+      "channel": "canary",
+      "evidence": [
+        "脱敏 bundle：POST /c/c/forum/statClientStartTimes DIRECT/200；响应 JSON 含 server_time/time/logid/error_code。"
+      ],
+      "id": "tieba-stat-start-mock-canary",
+      "kind": "mock_response",
+      "max_line_length": 71,
+      "mitm_host": "tiebac.baidu.com",
+      "path": "scripts/baidu_tieba/stat_start_mock.js",
+      "regex": "^https?://tiebac\\.baidu\\.com/c/c/forum/statClientStartTimes(\\?|$)",
+      "script_file": "scripts/baidu_tieba/stat_start_mock.js",
+      "sha256": "d525b36c2488a3f3290b4405d79596b74e3a1a9ced45f864c18e0267264ec7eb",
+      "tier": "T1",
+      "verified": false
+    }
+  ],
   "shared_sources": [],
-  "updated_at": "2026-12-24T00:00:00Z",
+  "updated_at": "2026-12-25T00:00:00Z",
   "workbench_version": "2.0.0"
 }

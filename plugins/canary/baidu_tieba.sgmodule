@@ -1,6 +1,6 @@
 #!name=百度贴吧 iOS · baidu_tieba · canary
 #!desc=Self-contained privacy bundle: rules, declarative local responses and audited white-box scripts when configured
-#!date=2026-12-24
+#!date=2026-12-25
 #!tag=Privacy
 
 [Rule]
@@ -12,6 +12,14 @@ DOMAIN,h2tcbox.baidu.com,REJECT
 [Map Local]
 # id: tieba-firstparty-newlog-canary
 ^https?://tiebac\.baidu\.com/c/s/newlog(\?|$) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+
+[Script]
+# id: tieba-adlog-mock-canary
+tieba-adlog-mock-canary = type=http-request, pattern=^https?://tiebac\.baidu\.com/c/s/adLog(\?|$), requires-body=0, script-path=https://raw.githubusercontent.com/AmPlace/app-privacy-rules/main/scripts/baidu_tieba/adlog_mock.js
+# id: tieba-pv-mock-canary
+tieba-pv-mock-canary = type=http-request, pattern=^https?://tiebac\.baidu\.com/c/s/pv(\?|$), requires-body=0, script-path=https://raw.githubusercontent.com/AmPlace/app-privacy-rules/main/scripts/baidu_tieba/pv_mock.js
+# id: tieba-stat-start-mock-canary
+tieba-stat-start-mock-canary = type=http-request, pattern=^https?://tiebac\.baidu\.com/c/c/forum/statClientStartTimes(\?|$), requires-body=0, script-path=https://raw.githubusercontent.com/AmPlace/app-privacy-rules/main/scripts/baidu_tieba/stat_start_mock.js
 
 [MITM]
 hostname = %APPEND% tiebac.baidu.com

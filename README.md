@@ -14,8 +14,8 @@
 
 | App | 模式 | 已覆盖能力 | stable 规则 | canary 规则（超集） | stable 重写 | canary 重写（超集） | stable 脚本 | canary 脚本（超集） |
 |---|---|---|---:|---:|---:|---:|---:|---:|
-| `baidu_tieba` 百度贴吧 iOS | Declarative Only | 独立遥测、主域日志 | 1 | 2 | 0 | 1 | 0 | 0 |
-| **合计** | — | — | **1** | **2** | **0** | **1** | **0** | **0** |
+| `baidu_tieba` 百度贴吧 iOS | Audited White-box JS | 独立遥测、主域日志 | 1 | 2 | 0 | 1 | 0 | 3 |
+| **合计** | — | — | **1** | **2** | **0** | **1** | **0** | **3** |
 
 > `promote` 默认要求 active 的 canary 条目观察满 48 小时才转入 stable。上表 canary 列是实际可订阅的完整超集，已经包含 stable 项；**每端只选一个通道订阅，不需要同时订 stable 和 canary**。
 
@@ -40,7 +40,13 @@
 
 ## 白盒脚本安全审计
 
-当前没有 App 配置并启用 `scripts[]`；所有深度包均为 **Declarative Only**，不含脚本段或外部脚本文本。
+所有被引用的脚本均为本地可读白盒源码，发布副本仅注入溯源头，SHA-256 对应原始私有源脚本；构建时强制通过静态审查（无网络 API、无凭据读写、无持久化、无动态执行、单行不超过 500 字符、请求 mock 不读取或改写业务请求）。脚本仅供具备脚本能力的客户端；未验证脚本仍必须留在 canary。
+
+| App | 脚本 id | kind | 文件 | SHA-256 | 审计说明 |
+|---|---|---|---|---|---|
+| `baidu_tieba` | `tieba-adlog-mock-canary` | `mock_response` | `https://raw.githubusercontent.com/AmPlace/app-privacy-rules/main/scripts/baidu_tieba/adlog_mock.js` | `331658084a8244dfeee412ced18727ba0a8cc86b2efe18d03f055b56ce164bde` | Static audit passed: fixed local 200 response only; no request access/rewrite; defensive try/catch fail-open; no network, credentials, persistence or dynamic execution; lines <= 500 chars. |
+| `baidu_tieba` | `tieba-pv-mock-canary` | `mock_response` | `https://raw.githubusercontent.com/AmPlace/app-privacy-rules/main/scripts/baidu_tieba/pv_mock.js` | `f8d9c50d2f349969163180e449773bf6e934606262baeacce6130e940df49cc0` | Static audit passed: fixed local 200 response only; no request access/rewrite; defensive try/catch fail-open; no network, credentials, persistence or dynamic execution; lines <= 500 chars. |
+| `baidu_tieba` | `tieba-stat-start-mock-canary` | `mock_response` | `https://raw.githubusercontent.com/AmPlace/app-privacy-rules/main/scripts/baidu_tieba/stat_start_mock.js` | `d525b36c2488a3f3290b4405d79596b74e3a1a9ced45f864c18e0267264ec7eb` | Static audit passed: fixed local 200 response only; no request access/rewrite; defensive try/catch fail-open; no network, credentials, persistence or dynamic execution; lines <= 500 chars. |
 
 ## 使用与误杀反馈
 
