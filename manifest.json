@@ -2,6 +2,10 @@
   "apps": [
     {
       "app_id": "baidu_tieba",
+      "capabilities": [
+        "独立遥测",
+        "主域日志"
+      ],
       "display_name": "百度贴吧 iOS",
       "distribution": {
         "canary": {

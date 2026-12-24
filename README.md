@@ -4,18 +4,18 @@
 
 ## 发布边界
 
-- **全局纯规则**：仅独立、低风险的遥测域名。`loon.lsr`、`mihomo.list`、`surge.list` 只写 `DOMAIN,host` 匹配表达式，**不内嵌策略名**；客户端订阅/引用时绑定 `REJECT` 或 `REJECT-DROP` 策略。`canary` 是 stable＋canary 去重排序后的超集，只订一个通道即可。
-- **单 App 自洽深度包**：`stable` 只含该 App 的 stable 域名规则、stable 重写/脚本；`canary` 是该 App 的 stable＋canary 全部活跃规则、重写与脚本的超集。即便没有 canary 专属条目，canary 文件仍保留完整超集，便于稳定订阅地址。
+- **全局纯规则（`rules/`）**：仅独立、低风险的遥测域名，零 MitM、零 JavaScript。`loon.lsr`、`mihomo.list`、`surge.list` 只写 `DOMAIN,host` 匹配表达式，**不内嵌策略名**；客户端订阅/引用时绑定 `REJECT` 或 `REJECT-DROP` 策略。可与任何 DNS 拦截列表或代理插件自由叠加，不占用本地改写/脚本钩子，不冲突。`canary` 是 stable＋canary 去重排序后的超集，只订一个通道即可。
+- **单 App 一体化插件（`plugins/<app>.lpx|.sgmodule`）**：`stable` 只含该 App 的 stable 域名规则、重写/脚本；`canary` 是该 App 的 stable＋canary 全部活跃规则、重写与脚本的超集，即便无 canary 专属条目也保留完整超集。**单个 App 请二选一：启用本站某 App 插件时，请停用其他第三方来源的同 App 去广告/增强插件，避免重复改写、脚本叠加与耗电；不同 App 的插件可任意混搭。**
 - **双模式与白盒边界**：`Declarative Only` App 不加载任何脚本，仅用域名规则、`reject-dict`/原生 `[Map Local]` 和精确 MitM。`Audited White-box JS` 仅用于被引用的本地脚本：静态审查禁止网络 API、凭据与持久化、动态执行、超长混淆行；`mock_response` 只返回固定本地成功响应，`response_filter` 仅在响应阶段处理内容。Surge 的 MitM 使用 `%APPEND%`，不覆盖已有列表。
 - **证据与质量**：每个条目在私有源记录脱敏抓包统计，不公开原值。脚本、规则和重写都带 `# id:` 便于误杀反馈定位。`reject-dict`、本地脚本 mock 或过滤均不保证 App 不重试，canary 必须真机观察，脚本仍须 `verified: true` 才可晋升 stable。
 - **证据透明**：每个条目在私有源的 `evidence` 中记录脱敏抓包统计（Host、路径模板、次数、字段名、类型/长度、熵），不公开原值。未完成真机观察的条目只留在 canary；稳定性结论来自观察与回归，不是营销保证。
 
 ## 已覆盖 App 与通道计数
 
-| App | 模式 | stable 规则 | canary 规则（超集） | stable 重写 | canary 重写（超集） | stable 脚本 | canary 脚本（超集） |
-|---|---|---:|---:|---:|---:|---:|---:|
-| `baidu_tieba` 百度贴吧 iOS | Declarative Only | 1 | 2 | 0 | 1 | 0 | 0 |
-| **合计** | — | **1** | **2** | **0** | **1** | **0** | **0** |
+| App | 模式 | 已覆盖能力 | stable 规则 | canary 规则（超集） | stable 重写 | canary 重写（超集） | stable 脚本 | canary 脚本（超集） |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| `baidu_tieba` 百度贴吧 iOS | Declarative Only | 独立遥测、主域日志 | 1 | 2 | 0 | 1 | 0 | 0 |
+| **合计** | — | — | **1** | **2** | **0** | **1** | **0** | **0** |
 
 > `promote` 默认要求 active 的 canary 条目观察满 48 小时才转入 stable。上表 canary 列是实际可订阅的完整超集，已经包含 stable 项；**每端只选一个通道订阅，不需要同时订 stable 和 canary**。
 
