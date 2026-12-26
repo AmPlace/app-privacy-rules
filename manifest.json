@@ -26,7 +26,7 @@
             "url": "https://raw.githubusercontent.com/AmPlace/app-privacy-rules/main/plugins/stable/baidu_tieba.lpx"
           },
           "rewrites": 0,
-          "rules": 1,
+          "rules": 2,
           "sgmodule": {
             "path": "plugins/stable/baidu_tieba.sgmodule",
             "url": "https://raw.githubusercontent.com/AmPlace/app-privacy-rules/main/plugins/stable/baidu_tieba.sgmodule"
@@ -66,7 +66,7 @@
         {
           "action": "REJECT",
           "app_id": "baidu_tieba",
-          "channel": "canary",
+          "channel": "stable",
           "evidence": [
             "脱敏 bundle：49 次 POST /ztbox 全部 200；12 次解出行为字段，37 次正文不透明。"
           ],
@@ -225,22 +225,22 @@
       "rules": {
         "adguard": {
           "path": "rules/stable/adguard.txt",
-          "rules": 1,
+          "rules": 2,
           "url": "https://raw.githubusercontent.com/AmPlace/app-privacy-rules/main/rules/stable/adguard.txt"
         },
         "loon": {
           "path": "rules/stable/loon.lsr",
-          "rules": 1,
+          "rules": 2,
           "url": "https://raw.githubusercontent.com/AmPlace/app-privacy-rules/main/rules/stable/loon.lsr"
         },
         "mihomo": {
           "path": "rules/stable/mihomo.list",
-          "rules": 1,
+          "rules": 2,
           "url": "https://raw.githubusercontent.com/AmPlace/app-privacy-rules/main/rules/stable/mihomo.list"
         },
         "surge": {
           "path": "rules/stable/surge.list",
-          "rules": 1,
+          "rules": 2,
           "url": "https://raw.githubusercontent.com/AmPlace/app-privacy-rules/main/rules/stable/surge.list"
         }
       },
@@ -284,7 +284,7 @@
     {
       "action": "REJECT",
       "app_id": "baidu_tieba",
-      "channel": "canary",
+      "channel": "stable",
       "evidence": [
         "脱敏 bundle：49 次 POST /ztbox 全部 200；12 次解出行为字段，37 次正文不透明。"
       ],
@@ -356,6 +356,6 @@
     }
   ],
   "shared_sources": [],
-  "updated_at": "2026-12-25T00:00:00Z",
+  "updated_at": "2026-12-26T04:05:29Z",
   "workbench_version": "2.0.0"
 }

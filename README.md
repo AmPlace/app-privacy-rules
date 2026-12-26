@@ -14,8 +14,8 @@
 
 | App | 模式 | 已覆盖能力 | stable 规则 | canary 规则（超集） | stable 重写 | canary 重写（超集） | stable 脚本 | canary 脚本（超集） |
 |---|---|---|---:|---:|---:|---:|---:|---:|
-| `baidu_tieba` 百度贴吧 iOS | Audited White-box JS | 独立遥测、主域日志 | 1 | 2 | 0 | 1 | 0 | 3 |
-| **合计** | — | — | **1** | **2** | **0** | **1** | **0** | **3** |
+| `baidu_tieba` 百度贴吧 iOS | Audited White-box JS | 独立遥测、主域日志 | 2 | 2 | 0 | 1 | 0 | 3 |
+| **合计** | — | — | **2** | **2** | **0** | **1** | **0** | **3** |
 
 > `promote` 默认要求 active 的 canary 条目观察满 48 小时才转入 stable。上表 canary 列是实际可订阅的完整超集，已经包含 stable 项；**每端只选一个通道订阅，不需要同时订 stable 和 canary**。
 
